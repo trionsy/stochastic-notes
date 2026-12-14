@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>随机过程 · 个人复习笔记站</title>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="mobileMenuBtn" class="icon-btn mobile-only" aria-label="展开导航" title="展开导航">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="brand" id="brandHome" role="button" tabindex="0">
+          <span class="brand-mark">∑</span>
+          <div class="brand-text">
+            <span class="brand-title">随机过程</span>
+            <span class="brand-sub">2026级研一 · 李霞 · 个人复习笔记站</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" aria-label="学习模式">
+        <button class="mode-tab active" data-view="notes">
+          <span class="tab-icon">📖</span><span>精讲笔记</span>
+        </button>
+        <button class="mode-tab" data-view="formulas">
+          <span class="tab-icon">∑</span><span>核心公式库</span>
+          <span class="tab-badge" id="badgeFormulas">91</span>
+        </button>
+        <button class="mode-tab" data-view="quizzes">
+          <span class="tab-icon">🎯</span><span>随堂真题</span>
+          <span class="tab-badge badge-warn" id="badgeQuizzes">14</span>
+        </button>
+        <button class="mode-tab" data-view="flashcards">
+          <span class="tab-icon">🃏</span><span>概念抽认卡</span>
+          <span class="tab-badge" id="badgeFlashcards">29</span>
+        </button>
+        <button class="mode-tab" data-view="slides">
+          <span class="tab-icon">🖼️</span><span>原始课件</span>
+          <span class="tab-badge" id="badgeSlides">322</span>
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <button id="openSearchBtn" class="search-trigger" title="全局搜索 (Ctrl+K)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="search-placeholder">搜索知识点、公式、真题…</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <button id="exportProgressBtn" class="icon-btn" title="导出复习进度与个人笔记">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+        <button id="themeToggleBtn" class="icon-btn" aria-label="切换深浅色主题" title="切换深浅色主题">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- Left Sidebar -->
+      <aside id="sidebar" class="sidebar">
+        <div class="progress-card">
+          <div class="progress-header">
+            <span class="progress-title">复习总进度</span>
+            <span class="progress-value" id="progressText">0 / 11 讲</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+          </div>
+          <div class="progress-stats">
+            <div class="stat-pill">
+              <span class="stat-label">课堂测验</span>
+              <span class="stat-num" id="statQuizScore">17/18</span>
+            </div>
+            <div class="stat-pill stat-pill-warn" id="jumpMistakeBtn" role="button" tabindex="0" title="点击复盘课堂错题">
+              <span class="stat-label">待复盘错题</span>
+              <span class="stat-num">1 题 →</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-scroll" id="lessonNavList">
+          <!-- Populated by app.js -->
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="course-meta-mini">浙江工商大学信电学院 · 离线可用</div>
+        </div>
+      </aside>
+      <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+      <!-- Center Content Stage -->
+      <main id="mainStage" class="main-stage">
+        <!-- View 1: Lecture Notes -->
+        <section id="view-notes" class="view-panel active">
+          <div class="notes-layout">
+            <article class="lecture-article" id="lectureArticle">
+              <!-- Rendered dynamically -->
+            </article>
+            <aside class="toc-rail" id="tocRail">
+              <div class="toc-sticky">
+                <div class="toc-title">本讲目录</div>
+                <nav id="tocList" class="toc-list"></nav>
+                <div class="toc-actions">
+                  <button id="tocOpenSlidesBtn" class="btn-outline btn-sm">🖼️ 浏览本讲原 PPT</button>
+                  <a id="tocPdfLink" class="btn-outline btn-sm pdf-only" target="_blank" rel="noopener">📑 打开本讲 PDF</a>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- View 2: Core Formula Bank -->
+        <section id="view-formulas" class="view-panel">
+          <div class="panel-header">
+            <div>
+              <h1 class="panel-title">∑ 核心公式速查与背诵库</h1>
+              <p class="panel-desc" id="formulaPanelDesc">汇总全部 11 讲核心必背公式，支持按讲次筛选、关键词搜索与「考前遮罩背诵模式」。</p>
+            </div>
+            <div class="panel-controls">
+              <label class="toggle-chip">
+                <input type="checkbox" id="formulaRecallToggle" />
+                <span>🙈 开启背诵遮罩（点击显示公式）</span>
+              </label>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <input type="search" id="formulaSearchInput" class="input-search" placeholder="筛选公式名称或说明（如：特征函数、维纳、泊松、条件期望）..." />
+            <div class="chip-group" id="formulaLessonChips"></div>
+          </div>
+          <div id="formulaGrid" class="formula-grid"></div>
+        </section>
+
+        <!-- View 3: Rain Classroom Quiz Bank -->
+        <section id="view-quizzes" class="view-panel">
+          <div class="panel-header">
+            <div>
+              <h1 class="panel-title">🎯 雨课堂随堂真题 & 错题复盘</h1>
+              <p class="panel-desc">完整还原第 2、3、6、8、10 讲全部 18 道雨课堂随堂测验原题、你的真实作答记录与深度解析。</p>
+            </div>
+            <div class="panel-controls">
+              <button id="resetQuizBtn" class="btn-outline btn-sm">↺ 重置自测记录</button>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <div class="chip-group" id="quizFilterChips">
+              <button class="chip active" data-qfilter="all">全部真题 (18)</button>
+              <button class="chip chip-danger" data-qfilter="missed">🔥 课堂错题重点复盘 (1)</button>
+              <button class="chip" data-qfilter="single">单选题 (6)</button>
+              <button class="chip" data-qfilter="multi">多选题 (12)</button>
+              <button class="chip" data-qfilter="lesson-2">第2讲 (2)</button>
+              <button class="chip" data-qfilter="lesson-3">第3讲 (5)</button>
+              <button class="chip" data-qfilter="lesson-6">第6讲 (4)</button>
+              <button class="chip" data-qfilter="lesson-8">第8讲 (3)</button>
+              <button class="chip" data-qfilter="lesson-10">第10讲 (4)</button>
+            </div>
+          </div>
+          <div id="quizList" class="quiz-list"></div>
+        </section>
+
+        <!-- View 4: Interactive Flashcards -->
+        <section id="view-flashcards" class="view-panel">
+          <div class="panel-header">
+            <div>
+              <h1 class="panel-title">🃏 核心概念与反例抽认卡</h1>
+              <p class="panel-desc" id="fcPanelDesc">精选 37 张高频考点卡片（定义、定理、经典反例与易错区分）。支持快捷键：<code>Space</code> 翻面，<code>← / →</code> 切换。</p>
+            </div>
+            <div class="panel-controls">
+              <button id="shuffleCardsBtn" class="btn-outline btn-sm">🔀 随机打乱</button>
+              <button id="resetCardsBtn" class="btn-outline btn-sm">↺ 重置掌握度</button>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <div class="chip-group" id="fcFilterChips">
+              <button class="chip active" data-fcfilter="all" id="fcAllChip">全部卡片 (37)</button>
+              <button class="chip" data-fcfilter="review">待巩固</button>
+              <button class="chip" data-fcfilter="mastered">已掌握</button>
+            </div>
+          </div>
+          <div class="flashcard-stage" id="flashcardStage">
+            <!-- Rendered by app.js -->
+          </div>
+        </section>
+
+        <!-- View 5: Original Slide Gallery -->
+        <section id="view-slides" class="view-panel">
+          <div class="panel-header">
+            <div>
+              <h1 class="panel-title" id="slidesPanelTitle">🖼️ 原始雨课堂课件图库（共 405 页）</h1>
+              <p class="panel-desc">全部高清原版课件已离线保存至本地，点击任意幻灯片可高清大图预览并支持键盘左右翻页。</p>
+            </div>
+            <div class="panel-controls">
+              <a id="slidesPdfLink" class="btn-primary btn-sm pdf-only" target="_blank" rel="noopener">📑 下载 / 打开当前讲 PDF</a>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <input type="search" id="slideSearchInput" class="input-search" placeholder="按页码或内容摘要筛选当前讲幻灯片..." />
+            <div class="chip-group" id="slideLessonChips"></div>
+          </div>
+          <div id="slideGalleryGrid" class="slide-gallery-grid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Global Search Modal -->
+  <div id="searchModal" class="modal-overlay" aria-hidden="true">
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="全局搜索">
+      <div class="search-input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="globalSearchInput" type="text" placeholder="输入关键词：泊松过程、Wiener、特征函数、正态、MMSE、无记忆性、P45..." autocomplete="off" />
+        <button id="closeSearchBtn" class="kbd-btn">ESC</button>
+      </div>
+      <div id="globalSearchResults" class="search-results">
+        <div class="search-empty" id="globalSearchEmpty">键入关键词以搜索全部 11 讲笔记、核心公式、18 道真题、37 张抽认卡和 405 页原版课件。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide Lightbox Modal -->
+  <div id="lightboxModal" class="lightbox-overlay" aria-hidden="true">
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <div class="lightbox-meta">
+          <span class="lightbox-badge" id="lbLessonTag">第 1 讲</span>
+          <span class="lightbox-caption" id="lbCaption"></span>
+        </div>
+        <div class="lightbox-actions">
+          <span class="lightbox-counter" id="lbCounter">1 / 14</span>
+          <a id="lbOpenRaw" class="btn-ghost-light btn-sm" target="_blank" rel="noopener">新标签打开原图</a>
+          <button id="lbCloseBtn" class="lb-close-btn" aria-label="关闭">&times;</button>
+        </div>
+      </div>
+      <div class="lightbox-body">
+        <button id="lbPrevBtn" class="lb-nav-btn lb-prev" aria-label="上一页">‹</button>
+        <img id="lbImage" src="" alt="原版 PPT 幻灯片" />
+        <button id="lbNextBtn" class="lb-nav-btn lb-next" aria-label="下一页">›</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>window.STANDALONE_MODE = true;</script>
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="vendor/marked.min.js"></script>
+  <script src="data/course_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
