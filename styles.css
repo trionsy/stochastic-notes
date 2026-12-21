@@ -1778,3 +1778,31 @@ body {
   .main-stage { margin: 0; padding: 0; }
   .prose { border: none; box-shadow: none; padding: 0; }
 }
+
+/* ===== 独立刷题页入口（quiz.html） ===== */
+.mode-tab-quiz {
+  text-decoration: none;
+  background: linear-gradient(135deg, var(--accent-soft), var(--emerald-soft));
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-weight: 700;
+}
+.mode-tab-quiz:hover { background: var(--accent-soft); color: var(--accent-bright); }
+.mode-tab-quiz .tab-badge.badge-warn { background: var(--accent); color: #fff; }
+
+.quiz-entry-card {
+  display: block;
+  margin: 12px 14px;
+  padding: 13px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--ink);
+  background: linear-gradient(135deg, var(--accent), #6d28d9);
+  color: #fff;
+  box-shadow: var(--shadow-md);
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.quiz-entry-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.quiz-entry-card .qec-title { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.quiz-entry-card .qec-desc { font-size: 11.5px; opacity: .88; margin-top: 5px; line-height: 1.5; }
+.quiz-entry-card .qec-meta { font-size: 10.5px; opacity: .8; margin-top: 7px; display: flex; gap: 10px; }

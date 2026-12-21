@@ -1207,6 +1207,21 @@
       }
     }, { passive: true });
 
+    // Deep-link support: ?lesson=N&view=slides|notes|formulas|quizzes|flashcards
+    // Used by the standalone quiz page (quiz.html) to jump back to a lesson/PPT.
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const dv = params.get('view');
+      if (dv && ['notes', 'formulas', 'quizzes', 'flashcards', 'slides'].includes(dv)) state.view = dv;
+      const dl = params.get('lesson');
+      if (dl) {
+        const n = Number(dl);
+        const exists = DATA.lessons && DATA.lessons.some((l) => l.num === n);
+        if (exists) state.lessonNum = n;
+        if (state.view === 'slides') state.slideLessonFilter = n;
+      }
+    } catch { /* ignore malformed query */ }
+
     initFormulasView();
     initQuizzesView();
     initFlashcardsView();
