@@ -50,7 +50,7 @@
     return tokens.map(t => {
       if (t.math) {
         try {
-          return katex.renderToString(t.s, { throwOnError: false, displayMode: !!t.display, strict: false });
+          return katex.renderToString(t.s, { throwOnError: false, displayMode: !!t.display, strict: false, trust: true });
         } catch (e) {
           return '<span class="qz-math-err">' + escapeHtml(t.s) + '</span>';
         }
@@ -137,7 +137,7 @@
       <div class="qz-card-head">
         <div class="qz-card-head-top">
           <span class="qz-qid">${escapeHtml(q.id)}</span>
-          <span class="qz-badge topic">${escapeHtml(q.topic)}</span>
+          <span class="qz-badge topic">${renderMath(q.topic)}</span>
           <span class="qz-badge lesson">${lessonLabel}</span>
           <span class="qz-badge">${escapeHtml(q.chapter)}</span>
           <span class="qz-head-actions">
@@ -159,8 +159,8 @@
       <div class="qz-panel ppt ${op.ppt ? 'open' : ''}" data-panel="ppt">
         <div class="qz-panel-inner">
           <div class="qz-panel-label">关联 PPT 与知识点回顾</div>
-          <div>📍 <b>讲次：</b>${escapeHtml(q.lessonTitle)}</div>
-          <div>📄 <b>PPT 位置：</b>${escapeHtml(q.pptPage)}</div>
+          <div>📍 <b>讲次：</b>${renderMath(q.lessonTitle)}</div>
+          <div>📄 <b>PPT 位置：</b>${renderMath(q.pptPage)}</div>
           <div>🔑 <b>对应知识点：</b>${renderMath(q.knowledge)}</div>
           <div style="margin-top:8px">
             <a class="qz-goto" href="${jumpUrl}" target="_blank" rel="noopener">🖼️ 打开对应讲次 PPT</a>
@@ -174,7 +174,7 @@
           <div class="qz-answer-box"><div class="qz-panel-label">最终答案</div>${renderMath(q.answer)}</div>
           ${(q.steps || []).map((st, i) => `
             <div class="qz-step">
-              <div class="qz-step-title">${escapeHtml(st.t || ('第 ' + (i + 1) + ' 步'))}</div>
+              <div class="qz-step-title">${renderMath(st.t || ('第 ' + (i + 1) + ' 步'))}</div>
               <div class="qz-step-body">${renderMath(st.c)}</div>
               ${st.tip ? `<div class="qz-step-tip">⚠ 易错点：${renderMath(st.tip)}</div>` : ''}
             </div>`).join('')}
