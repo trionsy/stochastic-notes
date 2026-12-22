@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>课件题库 · 12 讲全覆盖 · 随机过程</title>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="quiz.css" />
+</head>
+<body>
+  <div class="qz-shell">
+    <!-- Top Header -->
+    <header class="qz-topbar">
+      <div class="qz-topbar-inner">
+        <a class="qz-brand" href="index.html" title="返回复习站首页">
+          <span class="brand-mark">∑</span>
+          <div class="brand-text">
+            <span class="brand-title">随机过程 · 课件刷题</span>
+            <span class="brand-sub">12 讲课件全覆盖 · 例题 + 雨课堂测验 + 概念题</span>
+          </div>
+        </a>
+        <nav class="qz-top-actions">
+          <a href="quiz.html" class="qz-btn qz-btn-ghost" title="切换到 091226 习题题库">📚 往年习题题库</a>
+          <a href="index.html" class="qz-btn qz-btn-ghost" title="返回复习站">← 返回复习站</a>
+          <button id="qzThemeBtn" class="qz-icon-btn" title="切换深浅色主题">🌙</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero / progress -->
+    <section class="qz-hero">
+      <div class="qz-hero-inner">
+        <div class="qz-hero-title">
+          <h1>🎓 课件全覆盖题库 · 逐讲刷</h1>
+          <p>把 1–12 讲的课件例题、雨课堂测验和核心概念题做成独立题库，按讲次筛选。每题都给思路提示、分步解答和对应 PPT 页码，对着课件复习最顺。</p>
+        </div>
+        <div class="qz-progress-card">
+          <div class="qz-progress-top">
+            <span class="qz-progress-label">总进度</span>
+            <span id="qzProgressText" class="qz-progress-value">0 / 0 已掌握</span>
+          </div>
+          <div class="qz-progress-track"><div id="qzProgressBar" class="qz-progress-fill"></div></div>
+          <div class="qz-progress-stats">
+            <div class="qz-stat"><span class="qz-stat-num" id="qzStatMastered">0</span><span class="qz-stat-label">已掌握</span></div>
+            <div class="qz-stat"><span class="qz-stat-num" id="qzStatReview">0</span><span class="qz-stat-label">需重刷</span></div>
+            <div class="qz-stat"><span class="qz-stat-num" id="qzStatFav">0</span><span class="qz-stat-label">收藏</span></div>
+          </div>
+          <button id="qzResetBtn" class="qz-btn qz-btn-mini" title="清空本机刷题进度">↺ 重置进度</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="qz-controls">
+      <div class="qz-controls-inner">
+        <div class="qz-control-row qz-control-row-search">
+          <input type="search" id="qzSearch" class="qz-search" placeholder="搜题号 / 知识点 / 关键词，如：马尔可夫、泊松过程、更新过程、M/M/1…" />
+          <button id="qzRandomBtn" class="qz-btn qz-btn-primary" title="随机抽一题">🎲 随机抽 1 题</button>
+        </div>
+        <div class="qz-control-row">
+          <div class="qz-chip-group" id="qzStatusChips">
+            <button class="qz-chip active" data-status="all">全部</button>
+            <button class="qz-chip" data-status="unmastered">仅看未掌握</button>
+            <button class="qz-chip" data-status="review">需重刷</button>
+            <button class="qz-chip" data-status="fav">收藏</button>
+          </div>
+        </div>
+        <div class="qz-control-row">
+          <div class="qz-chip-group" id="qzChapterChips"></div>
+        </div>
+        <div class="qz-control-row">
+          <div class="qz-chip-group" id="qzLessonChips"></div>
+        </div>
+        <div class="qz-result-bar">
+          <span id="qzResultCount">显示全部题目</span>
+          <span class="qz-legend">标记：<b class="qz-dot mastered"></b>已掌握 <b class="qz-dot review"></b>需重刷 <b class="qz-dot fav"></b>收藏</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Question list -->
+    <main class="qz-main">
+      <div id="qzList" class="qz-list"></div>
+      <div id="qzEmpty" class="qz-empty" style="display:none">没有符合条件的题目，换个筛选试试。</div>
+    </main>
+
+    <footer class="qz-footer">
+      <span>题库来源：12 讲课件（绪论 / 概率空间 / 随机变量 / 随机向量 / 随机过程 / 更新过程 / Markov 链 / 排队论初步）· 按课件原题与雨课堂测验整理</span>
+      <a href="index.html">← 返回复习站</a>
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div id="qzToast" class="qz-toast" role="status" aria-live="polite"></div>
+
+  <script>window.STANDALONE_MODE = true;</script>
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="data/slide_bank_data.js"></script>
+  <script>
+    window.QUIZ_CONFIG = {
+      bankGlobal: 'SLIDE_BANK',
+      storageKey: 'stochastic_exam_bank_091226_v1_slide',
+      dataHint: 'data/slide_bank_data.js',
+      originalLabel: '课件原题与出处对照'
+    };
+  </script>
+  <script src="quiz.js"></script>
+</body>
+</html>

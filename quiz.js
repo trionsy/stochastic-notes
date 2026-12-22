@@ -1,12 +1,16 @@
 (() => {
-  const BANK = window.EXAM_BANK;
+  // 页面级配置（可选）：quiz2.html 用 window.QUIZ_CONFIG 指向第二个题库。
+  const CFG = window.QUIZ_CONFIG || {};
+  const BANK = window[CFG.bankGlobal || 'EXAM_BANK'];
   if (!BANK || !Array.isArray(BANK.questions)) {
-    document.body.innerHTML = '<div style="padding:40px;font-family:sans-serif">题库数据 data/exam_bank_data.js 未能加载。</div>';
+    document.body.innerHTML = '<div style="padding:40px;font-family:sans-serif">题库数据 ' +
+      (CFG.dataHint || 'data/exam_bank_data.js') + ' 未能加载。</div>';
     return;
   }
   const QUESTIONS = BANK.questions;
 
-  const STORAGE_KEY = 'stochastic_exam_bank_091226_v1';
+  const STORAGE_KEY = CFG.storageKey || 'stochastic_exam_bank_091226_v1';
+  const ORIGINAL_LABEL = CFG.originalLabel || '原题 PDF 解答对照（原表述与公式）';
   const THEME_KEY = 'stochastic_notes_theme';
 
   // ---------- state ----------
@@ -99,7 +103,7 @@
     if (filters.status === 'review' && !m.review) return false;
     if (filters.status === 'fav' && !m.fav) return false;
     if (filters.search) {
-      const hay = [q.id, q.topic, q.chapter, q.stem, q.answer, q.knowledge, ...q.tags].join(' ').toLowerCase();
+      const hay = [q.id, q.topic, q.chapter, q.stem, q.answer, q.knowledge, ...(q.tags || [])].join(' ').toLowerCase();
       if (!hay.includes(filters.search.toLowerCase())) return false;
     }
     return true;
@@ -151,7 +155,7 @@
         <button class="qz-toggle ${op.hint ? 'open' : ''}" data-panel="hint">💡 看思路提示</button>
         <button class="qz-toggle ${op.ppt ? 'open' : ''}" data-panel="ppt">🖼️ 看关联 PPT / 公式</button>
         <button class="qz-toggle ${op.solution ? 'open' : ''}" data-panel="solution">📝 展开完整分步解答</button>
-        <button class="qz-toggle ${op.original ? 'open' : ''}" data-panel="original">📄 原题解答对照</button>
+        ${q.original ? `<button class="qz-toggle ${op.original ? 'open' : ''}" data-panel="original">📄 原题解答对照</button>` : ''}
       </div>
       <div class="qz-panel hint ${op.hint ? 'open' : ''}" data-panel="hint">
         <div class="qz-panel-inner"><div class="qz-panel-label">一句话看懂题意 / 解题思路</div>${renderMath(q.hint)}</div>
@@ -159,8 +163,8 @@
       <div class="qz-panel ppt ${op.ppt ? 'open' : ''}" data-panel="ppt">
         <div class="qz-panel-inner">
           <div class="qz-panel-label">关联 PPT 与知识点回顾</div>
-          <div>📍 <b>讲次：</b>${renderMath(q.lessonTitle)}</div>
-          <div>📄 <b>PPT 位置：</b>${renderMath(q.pptPage)}</div>
+          <div>📍 <b>讲次：</b>${renderMath(q.lessonTitle || `第${q.lesson}讲`)}</div>
+          <div>📄 <b>PPT 位置：</b>${renderMath(q.pptPage || '见本讲课件')}</div>
           <div>🔑 <b>对应知识点：</b>${renderMath(q.knowledge)}</div>
           <div style="margin-top:8px">
             <a class="qz-goto" href="${jumpUrl}" target="_blank" rel="noopener">🖼️ 打开对应讲次 PPT</a>
@@ -180,13 +184,13 @@
             </div>`).join('')}
         </div>
       </div>
-      <div class="qz-panel original ${op.original ? 'open' : ''}" data-panel="original">
+      ${q.original ? `<div class="qz-panel original ${op.original ? 'open' : ''}" data-panel="original">
         <div class="qz-panel-inner">
-          <div class="qz-panel-label">原题 PDF 解答对照（原表述与公式）</div>
+          <div class="qz-panel-label">${escapeHtml(ORIGINAL_LABEL)}</div>
           <div class="qz-original-box">${renderMath(q.original)}</div>
-          <div style="margin-top:8px;font-size:12px;color:var(--ink-muted)">PDF 第 ${q.pdfPage} 页 · 题号 ${escapeHtml(q.id)}</div>
+          <div style="margin-top:8px;font-size:12px;color:var(--ink-muted)">${q.pdfPage ? `PDF 第 ${q.pdfPage} 页 · ` : ''}题号 ${escapeHtml(q.id)}</div>
         </div>
-      </div>
+      </div>` : ''}
       <div class="qz-mark-bar">
         <span class="qz-mark-label">我的掌握度：</span>
         <button class="qz-mark ${m.mastered ? 'on' : ''}" data-mark="mastered">✓ 已掌握</button>
@@ -276,6 +280,10 @@
   }
 
   function init() {
+    // 「全部 (N)」与页面上的静态题数改成实际题数
+    const allChip = document.querySelector('#qzStatusChips [data-status="all"]');
+    if (allChip) allChip.textContent = `全部 (${QUESTIONS.length})`;
+    document.querySelectorAll('[data-bank-total]').forEach(el => { el.textContent = String(QUESTIONS.length); });
     buildChips();
     bindChipGroup('qzStatusChips', 'status');
     bindChipGroup('qzChapterChips', 'chapter');
