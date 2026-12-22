@@ -47,14 +47,17 @@
       </div>
     </section>
 
-    <section class="qz-controls ty-nav-controls">
+    <section class="qz-controls ty-nav-controls" id="tyNavBar">
       <div class="qz-controls-inner">
         <div class="qz-control-row">
           <div class="qz-chip-group" id="tyNav"></div>
         </div>
         <div class="qz-result-bar">
           <span id="tyCount">加载中…</span>
-          <span class="ty-nav-hint">切换题型不会跳页，点击上方按钮即可</span>
+          <span class="ty-nav-right">
+            <span class="ty-nav-hint">切换题型不会跳页，点击上方按钮即可</span>
+            <button class="ty-nav-toggle" id="tyNavToggle" type="button" aria-expanded="true" aria-controls="tyNav" title="收起顶部导航和题型切换栏，把屏幕留给正文">▲ 收起顶部栏</button>
+          </span>
         </div>
       </div>
     </section>

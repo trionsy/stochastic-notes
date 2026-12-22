@@ -18,6 +18,23 @@
 
 .ty-nav-controls { position: sticky; top: 55px; z-index: 40; }
 .ty-nav-hint { font-size: 11px; color: var(--ink-muted); }
+.ty-nav-right { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+.ty-nav-toggle {
+  flex: none; border: 1px solid var(--border-strong); border-radius: 99px; padding: 2px 11px;
+  background: var(--surface); color: var(--ink-secondary); font-size: 11.5px; font-weight: 600;
+  cursor: pointer; white-space: nowrap; transition: all .15s;
+}
+.ty-nav-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+/* 一键收起顶部导航（站点头 + 题型切换栏）→ 只剩一条细栏，把屏幕留给正文 */
+html.tynav-collapsed .qz-topbar { display: none; }
+html.tynav-collapsed .ty-nav-controls { top: 0; }
+html.tynav-collapsed .ty-nav-controls .qz-control-row { display: none; }
+html.tynav-collapsed .ty-nav-controls .ty-nav-hint { display: none; }
+html.tynav-collapsed .ty-nav-controls .qz-controls-inner { padding-top: 5px; padding-bottom: 5px; }
+html.tynav-collapsed .ty-nav-controls .qz-result-bar { margin-top: 0; }
+html.tynav-collapsed .ty-nav-controls #tyCount { font-size: 12.5px; color: var(--ink-secondary); font-weight: 600; }
+html.tynav-collapsed .ty-nav-controls #tyCount::before { content: '🧭 '; }
 
 .ty-main { max-width: 1180px; margin: 0 auto; padding: 18px 18px 70px; }
 
@@ -112,6 +129,18 @@
   font-size: 12.5px; color: var(--accent); background: var(--accent-soft); border: 1px dashed var(--accent-border);
   border-radius: 8px; padding: 5px 10px; margin: 8px 0 2px; line-height: 1.6;
 }
+/* 解答区顶部提示条（滚动框的说明 + 收起解答） */
+.ty-sol-bar {
+  flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 0 2px 7px; font-size: 11.5px; color: var(--ink-muted);
+}
+.ty-sol-close {
+  flex: none; border: 1px solid var(--border-strong); border-radius: 99px; padding: 2px 10px;
+  background: var(--surface); color: var(--ink-secondary); font-size: 11.5px; font-weight: 600; cursor: pointer;
+}
+.ty-sol-close:hover { border-color: var(--accent); color: var(--accent); }
+/* 滚动框里滑动时，最终答案框不要贴边太紧 */
+.ty-example.sol-open .qz-panel.solution > .qz-panel-inner { padding-right: 14px; }
 .qz-badge.src.src-exam { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); font-weight: 600; }
 .qz-badge.src.src-slide { background: var(--emerald-soft); border-color: var(--border); color: var(--emerald); font-weight: 600; }
 .qz-badge.type { background: var(--surface-subtle); border-color: var(--border-strong); color: var(--ink-secondary); }

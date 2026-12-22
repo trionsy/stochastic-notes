@@ -86,6 +86,29 @@
     }
   }
 
+  // ---------- 长解答滚动框：题目固定在卡片顶部，答案在框内滑动 ----------
+  // 当前吸顶栏（顶部站点栏 + 题型切换栏）占掉的高度
+  function stickyHeight() {
+    let h = 0;
+    const tb = document.querySelector('.qz-topbar');
+    const nav = document.getElementById('tyNavBar');
+    if (tb && getComputedStyle(tb).display !== 'none') h += tb.offsetHeight;
+    if (nav) {
+      const cs = getComputedStyle(nav);
+      if (cs.position === 'sticky') h += nav.offsetHeight;
+    }
+    return h;
+  }
+  // 让展开的卡片正好占满吸顶栏以下的屏幕高度（多出来的内容在框内滚动）
+  function fitCard(card) {
+    const avail = window.innerHeight - stickyHeight() - 14;
+    card.style.maxHeight = Math.max(280, avail) + 'px';
+  }
+  function fitOpenCards() {
+    document.querySelectorAll('.ty-example.sol-open').forEach(fitCard);
+  }
+  window.addEventListener('resize', fitOpenCards);
+
   // ---------- nav ----------
   let current = 'all';
   function buildNav() {
@@ -164,6 +187,10 @@
           <div class="qz-panel-inner"><div class="qz-panel-label">一句话看懂题意 / 解题思路</div>${renderMath(q.hint)}</div>
         </div>
         <div class="qz-panel solution" data-panel="solution">
+          <div class="ty-sol-bar">
+            <span>↕ 解答较长：在框内上下滑动，题目固定在上方</span>
+            <button class="ty-sol-close" type="button">收起解答 ▲</button>
+          </div>
           <div class="qz-panel-inner">
             <div class="qz-panel-label">分步详细解答（零基础版）</div>
             <div class="qz-answer-box"><div class="qz-panel-label">最终答案</div>${renderMath(q.answer)}</div>
@@ -255,17 +282,42 @@
 
     el.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => select(b.dataset.goto, true)));
     el.querySelectorAll('.ty-example').forEach(card => {
+      const solBtn = card.querySelector('.qz-toggle[data-panel="solution"]');
+      const solPanel = card.querySelector('.qz-panel[data-panel="solution"]');
+      const setSol = (open, scroll) => {
+        solPanel.classList.toggle('open', open);
+        if (solBtn) {
+          solBtn.classList.toggle('open', open);
+          solBtn.textContent = open ? '📥 收起完整分步解答' : '📝 展开完整分步解答';
+        }
+        card.classList.toggle('sol-open', open);
+        if (!open) { card.style.maxHeight = ''; return; }
+        requestAnimationFrame(() => {
+          fitCard(card);
+          if (scroll) {
+            const absTop = card.getBoundingClientRect().top + window.scrollY;
+            window.scrollTo({ top: Math.max(0, absTop - stickyHeight() - 8), behavior: 'smooth' });
+          }
+        });
+      };
       card.querySelectorAll('.qz-toggle').forEach(btn => {
         btn.addEventListener('click', () => {
           const name = btn.dataset.panel;
           const panel = card.querySelector(`.qz-panel[data-panel="${name}"]`);
           const willOpen = !panel.classList.contains('open');
+          if (name === 'solution') { setSol(willOpen, willOpen); return; }
           panel.classList.toggle('open', willOpen);
           btn.classList.toggle('open', willOpen);
           if (willOpen && panel.scrollIntoView) {
             setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
           }
         });
+      });
+      const closeBtn = card.querySelector('.ty-sol-close');
+      if (closeBtn) closeBtn.addEventListener('click', () => {
+        setSol(false, false);
+        const absTop = card.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top: Math.max(0, absTop - stickyHeight() - 12), behavior: 'smooth' });
       });
     });
     document.getElementById('tyCount').textContent = `${t.id} ${t.name} · 共 ${t.total} 题`;
@@ -278,11 +330,41 @@
     renderDetail(t);
   }
 
+  // ---------- 顶部导航一键收起 ----------
+  function initNavCollapse() {
+    const bar = document.getElementById('tyNavBar');
+    const btn = document.getElementById('tyNavToggle');
+    if (!bar || !btn) return;
+    const KEY = 'stochastic_notes_tynav_collapsed';
+    const apply = (collapsed, save) => {
+      document.documentElement.classList.toggle('tynav-collapsed', collapsed);
+      btn.textContent = collapsed ? '▼ 展开题型栏' : '▲ 收起顶部栏';
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      btn.title = collapsed ? '展开顶部导航和题型切换栏' : '收起顶部导航和题型切换栏，把屏幕留给正文';
+      if (save) { try { localStorage.setItem(KEY, collapsed ? '1' : '0'); } catch (e) { /* ignore */ } }
+      requestAnimationFrame(() => {
+        fitOpenCards();
+        // 吸顶栏高度变了：若展开的例题卡片正好在屏幕上，就把它重新对齐到吸顶栏下方
+        const card = document.querySelector('.ty-example.sol-open');
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        if (r.top < 0 || r.top > window.innerHeight) return;
+        const absTop = r.top + window.scrollY;
+        window.scrollTo(0, Math.max(0, absTop - stickyHeight() - 8));
+      });
+    };
+    let saved = false;
+    try { saved = localStorage.getItem(KEY) === '1'; } catch (e) { saved = false; }
+    apply(saved, false);
+    btn.addEventListener('click', () => apply(!document.documentElement.classList.contains('tynav-collapsed'), true));
+  }
+
   // ---------- init ----------
   function init() {
     const totalEl = document.querySelector('[data-types-total]');
     if (totalEl) totalEl.textContent = String(DATA.meta.total);
     buildNav();
+    initNavCollapse();
     let hash = '';
     try { hash = decodeURIComponent(location.hash.replace(/^#/, '')); } catch (e) { hash = ''; }
     current = TYPES.some(t => t.id === hash) ? hash : 'all';

@@ -77,7 +77,20 @@
 }
 .qz-chip:hover { border-color: var(--accent); color: var(--accent); }
 .qz-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-.qz-result-bar { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--ink-muted); margin-top: 4px; }
+.qz-result-bar { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--ink-muted); margin-top: 4px; gap: 10px; }
+.qz-bar-right { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+.qz-nav-toggle {
+  flex: none; border: 1px solid var(--border-strong); border-radius: 99px; padding: 2px 11px;
+  background: var(--surface); color: var(--ink-secondary); font-size: 11.5px; font-weight: 600;
+  cursor: pointer; white-space: nowrap; transition: all .15s;
+}
+.qz-nav-toggle:hover { border-color: var(--accent); color: var(--accent); }
+/* 一键收起筛选栏 → 吸顶区只剩结果条一条细栏 */
+html.qzctrl-collapsed .qz-controls .qz-control-row { display: none; }
+html.qzctrl-collapsed .qz-controls .qz-legend { display: none; }
+html.qzctrl-collapsed .qz-controls .qz-controls-inner { padding-top: 5px; padding-bottom: 5px; }
+html.qzctrl-collapsed .qz-controls .qz-result-bar { margin-top: 0; }
+html.qzctrl-collapsed .qz-controls #qzResultCount { font-size: 12.5px; color: var(--ink-secondary); font-weight: 600; }
 .qz-legend { display: flex; align-items: center; gap: 4px; }
 .qz-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-left: 8px; }
 .qz-dot.mastered { background: var(--emerald); }
@@ -199,3 +212,21 @@
 /* 含公式的段落行距放宽，避免上下标挤在一起 */
 .qz-card-stem, .qz-panel-inner, .qz-answer-box { line-height: 2.05; }
 .qz-card .katex .frac-line { border-bottom-color: currentColor; }
+
+/* ===== 长解答滚动框：展开分步解答后题目固定在卡片顶部，答案在框内上下滑动 ===== */
+.qz-card.sol-open { display: flex; flex-direction: column; }
+.qz-card.sol-open > .qz-card-head,
+.qz-card.sol-open > .qz-steps-nav,
+.qz-card.sol-open > .qz-mark-bar { flex: none; }
+.qz-card.sol-open > .qz-panel.open { min-height: 0; flex: 1; display: flex; flex-direction: column; }
+.qz-card.sol-open > .qz-panel.solution.open > .qz-panel-inner {
+  overflow-y: auto; min-height: 0; flex: 1;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.qz-card.sol-open > .qz-panel.solution.open > .qz-panel-inner::-webkit-scrollbar { width: 10px; }
+.qz-card.sol-open > .qz-panel.solution.open > .qz-panel-inner::-webkit-scrollbar-thumb {
+  background: var(--border-strong); border-radius: 99px; border: 2px solid transparent; background-clip: content-box;
+}
+.qz-card.sol-open > .qz-panel.solution.open > .qz-panel-inner::-webkit-scrollbar-track { background: transparent; }

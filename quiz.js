@@ -126,6 +126,75 @@
     return true;
   }
 
+  // ---------- 长解答滚动框：展开分步解答后题目固定在卡片顶部，答案在框内滑动 ----------
+  function stickyHeight() {
+    let h = 0;
+    const tb = document.querySelector('.qz-topbar');
+    const ct = document.querySelector('.qz-controls');
+    if (tb) h += tb.offsetHeight;
+    if (ct) {
+      const cs = getComputedStyle(ct);
+      if (cs.position === 'sticky') h += ct.offsetHeight;
+    }
+    return h;
+  }
+  function fitCard(card) {
+    const avail = window.innerHeight - stickyHeight() - 14;
+    card.style.maxHeight = Math.max(280, avail) + 'px';
+  }
+  function fitOpenCards() {
+    document.querySelectorAll('.qz-card.sol-open').forEach(fitCard);
+  }
+  window.addEventListener('resize', fitOpenCards);
+
+  // ---------- 筛选栏一键收起（把屏幕留给题目） ----------
+  function initCtrlCollapse() {
+    const btn = document.getElementById('qzCtrlToggle');
+    if (!btn) return;
+    const KEY = 'stochastic_notes_qzctrl_collapsed';
+    const apply = (collapsed, save) => {
+      document.documentElement.classList.toggle('qzctrl-collapsed', collapsed);
+      btn.textContent = collapsed ? '▼ 展开筛选栏' : '▲ 收起筛选栏';
+      btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      btn.title = collapsed ? '展开搜索与筛选栏' : '收起筛选栏，把屏幕留给题目';
+      if (save) { try { localStorage.setItem(KEY, collapsed ? '1' : '0'); } catch (e) { /* ignore */ } }
+      requestAnimationFrame(() => {
+        fitOpenCards();
+        // 吸顶栏高度变了：若展开的解答卡片在屏幕上，重新对齐到吸顶栏下方
+        const card = document.querySelector('.qz-card.sol-open');
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        if (r.top < 0 || r.top > window.innerHeight) return;
+        const absTop = r.top + window.scrollY;
+        window.scrollTo(0, Math.max(0, absTop - stickyHeight() - 8));
+      });
+    };
+    let saved = false;
+    try { saved = localStorage.getItem(KEY) === '1'; } catch (e) { saved = false; }
+    apply(saved, false);
+    btn.addEventListener('click', () => apply(!document.documentElement.classList.contains('qzctrl-collapsed'), true));
+  }
+
+  // 打开 / 收起某张卡片的「分步解答」滚动框
+  function setSolution(card, btn, open, scroll) {
+    const panel = card.querySelector('.qz-panel[data-panel="solution"]');
+    if (!panel) return;
+    panel.classList.toggle('open', open);
+    if (btn) {
+      btn.classList.toggle('open', open);
+      btn.textContent = open ? '📥 收起完整分步解答' : '📝 展开完整分步解答';
+    }
+    card.classList.toggle('sol-open', open);
+    if (!open) { card.style.maxHeight = ''; return; }
+    requestAnimationFrame(() => {
+      fitCard(card);
+      if (scroll) {
+        const absTop = card.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top: Math.max(0, absTop - stickyHeight() - 8), behavior: 'smooth' });
+      }
+    });
+  }
+
   // ---------- render ----------
   function render() {
     const list = document.getElementById('qzList');
@@ -136,6 +205,7 @@
     shown.forEach(q => list.appendChild(buildCard(q)));
     // re-render any open panels' math (KaTeX already rendered in buildCard)
     updateProgressUI();
+    fitOpenCards();
   }
 
   function buildCard(q) {
@@ -148,6 +218,7 @@
     else if (m.fav) cls += ' status-fav';
     card.className = cls;
     card.id = 'card-' + q.id;
+    if (op.solution) card.classList.add('sol-open');
 
     const lessonLabel = q.lesson === 12 ? '第12讲·排队论' : `第${q.lesson}讲`;
     const jumpUrl = q.lesson === 12
@@ -172,7 +243,7 @@
       <div class="qz-steps-nav">
         <button class="qz-toggle ${op.hint ? 'open' : ''}" data-panel="hint">💡 看思路提示</button>
         <button class="qz-toggle ${op.ppt ? 'open' : ''}" data-panel="ppt">🖼️ 看关联 PPT / 公式</button>
-        <button class="qz-toggle ${op.solution ? 'open' : ''}" data-panel="solution">📝 展开完整分步解答</button>
+        <button class="qz-toggle ${op.solution ? 'open' : ''}" data-panel="solution">${op.solution ? '📥 收起完整分步解答' : '📝 展开完整分步解答'}</button>
         ${q.original ? `<button class="qz-toggle ${op.original ? 'open' : ''}" data-panel="original">📄 原题解答对照</button>` : ''}
       </div>
       <div class="qz-panel hint ${op.hint ? 'open' : ''}" data-panel="hint">
@@ -223,10 +294,11 @@
         const name = btn.dataset.panel;
         const panel = card.querySelector(`.qz-panel[data-panel="${name}"]`);
         const willOpen = !panel.classList.contains('open');
-        panel.classList.toggle('open', willOpen);
-        btn.classList.toggle('open', willOpen);
         if (!openPanels[q.id]) openPanels[q.id] = {};
         openPanels[q.id][name] = willOpen;
+        if (name === 'solution') { setSolution(card, btn, willOpen, willOpen); return; }
+        panel.classList.toggle('open', willOpen);
+        btn.classList.toggle('open', willOpen);
       });
     });
     // bind mark buttons
@@ -332,7 +404,7 @@
       const q = pool[Math.floor(Math.random() * pool.length)];
       const el = document.getElementById('card-' + q.id);
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.scrollIntoView({ block: 'center' });
         el.style.transition = 'box-shadow .3s';
         el.style.boxShadow = '0 0 0 3px var(--accent)';
         setTimeout(() => { el.style.boxShadow = ''; }, 1400);
@@ -374,6 +446,7 @@
     });
 
     render();
+    initCtrlCollapse();
   }
 
   init();
