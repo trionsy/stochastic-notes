@@ -392,7 +392,7 @@ window.EXAM_BANK = {
     },
     {
      "t": "第 7 步：易错提醒——教材印出的答案与标准 erf 定义",
-     "c": "教材（原解答）第 4 问印的是 $2+\\frac{\\sqrt\\pi}{4}e^{1/8}(\\sqrt2\\,\\mathrm{erf}(\\frac{\\sqrt2}{4})-\\sqrt2)$，而它的 $\\mathrm{erf}$ 用的是 $\\frac{1}{\\sqrt{2\\pi}}\\int_0^x e^{-t^2}dt$ 这种另一个定义。代入得约 $1.388$，与积分值 $0.4382$ 不符且超过 $1$，可见教材此式印错。按标准定义，正确结果即 $\\frac{\\sqrt\\pi e^{1/8}}{2\\sqrt2}[1-\\mathrm{erf}(\\frac{1}{2\\sqrt2})]\\approx0.4382$。",
+     "c": "教材（原解答）第 4 问印的是 $2+\\frac{\\sqrt\\pi}{4}e^{1/8}(\\sqrt2\\,\\mathrm{erf}(\\frac{\\sqrt2}{4})-\\sqrt2)$，而它的 $\\mathrm{erf}$ 用的是 $\\frac{1}{\\sqrt{2\\pi}}\\int_0^x e^{-t^2/2}dt$ 这种另一个定义。代入得约 $1.388$，与积分值 $0.4382$ 不符且超过 $1$，可见教材此式印错。按标准定义，正确结果即 $\\frac{\\sqrt\\pi e^{1/8}}{2\\sqrt2}[1-\\mathrm{erf}(\\frac{1}{2\\sqrt2})]\\approx0.4382$。",
      "tip": "教材此处印错，正确值为上一步的 $0.4382$（标准 erf 定义），算完记得检查概率落在 $0$ 到 $1$。"
     }
    ],
@@ -506,7 +506,7 @@ window.EXAM_BANK = {
      "tip": "最后答案不要漏掉定义域 $x>0,y>0$，也不要漏掉 $\\alpha^2$：两个 $\\alpha$ 分别来自 $f_X$ 和 $f_Y$。"
     }
    ],
-   "original": "解：$\\Phi_X(u)=\\Phi(u,0)=\\frac{\\alpha^2}{\\alpha^2+u^2}$，$\\Phi_Y(v)=\\frac{\\alpha^2}{\\alpha^2+v^2}$，均为参数 $\\alpha$ 的指数分布特征函数，且 $\\Phi=\\Phi_X\\Phi_Y$，故 $X,Y$ 独立同分布于 $\\mathrm{Exp}(\\alpha)$，$f(x,y)=\\alpha^2e^{-\\alpha(x+y)}\\ (x,y>0)$。",
+   "original": "解：$\\Phi_X(u)=\\Phi(u,0)=\\frac{\\alpha}{\\alpha-ju}$，$\\Phi_Y(v)=\\frac{\\alpha}{\\alpha-jv}$，均为参数 $\\alpha$ 的指数分布特征函数，且 $\\Phi=\\Phi_X\\Phi_Y$，故 $X,Y$ 独立同分布于 $\\mathrm{Exp}(\\alpha)$，$f(x,y)=\\alpha^2e^{-\\alpha(x+y)}\\ (x,y>0)$。",
    "answer": "$f_{XY}(x,y)=\\alpha^2 e^{-\\alpha(x+y)}$，$x>0,y>0$（其他为 $0$）；即 $X,Y$ 相互独立且都服从参数为 $\\alpha$ 的指数分布 $\\mathrm{Exp}(\\alpha)$。",
    "tags": [
     "特征函数",
@@ -1872,7 +1872,7 @@ window.EXAM_BANK = {
    "knowledge": "随机变量函数分布、多值反函数、变量代换",
    "pdfPage": 26,
    "stem": "设 $X\\sim U(-\\pi,\\pi)$，求 $Y=\\sin X$ 的密度。",
-   "hint": "求 $Y=\\sin X$ 的密度，关键不是简单代入反函数，而是注意到 $\\sin x$ 在 $(-\\pi,\\pi)$ 上先升后降，每个 $y\\in(-1,1)$ 有两个原像。用一维变量代换公式把每一支的 $f_X(x_i)\\left|\\frac{dx_i}{dy}\\right|$ 算出来再相加。",
+   "hint": "求 $Y=\\sin X$ 的密度，关键不是简单代入反函数，而是注意到 $\\sin x$ 在 $(-\\pi,\\pi)$ 上先降后升再降，每个 $y\\in(-1,1)$ 有两个原像。用一维变量代换公式把每一支的 $f_X(x_i)\\left|\\frac{dx_i}{dy}\\right|$ 算出来再相加。",
    "steps": [
     {
      "t": "第 1 步：为什么不能直接代入反函数",
@@ -2178,7 +2178,7 @@ window.EXAM_BANK = {
     {
      "t": "第 7 步：求稳态概率矢量",
      "c": "稳态概率 $\\pi=(p_0,p_1)$ 满足 $\\pi\\Pi=\\pi$ 且 $p_0+p_1=1$。由 $\\pi\\Pi=\\pi$ 的第 0 列：$p_0(1-b)+p_1 a=p_0$，化简得 $-bp_0+ap_1=0$，即 $p_1=\\frac{b}{a}p_0$。代入归一化条件 $p_0+p_1=1$：$p_0+\\frac{b}{a}p_0=1$，$p_0\\cdot\\frac{a+b}{a}=1$，得 $p_0=\\frac{a}{a+b}$，$p_1=\\frac{b}{a+b}$。稳态概率矢量为 $\\left(\\frac{a}{a+b},\\frac{b}{a+b}\\right)$。",
-     "tip": "直觉理解：稳态时「好→坏」的流量 = 「坏→好」的流量，即 $p_1\\cdot a=p_0\\cdot b$（细致平衡），所以 $p_0:p_1=b:a$，归一化后即得。"
+     "tip": "直觉理解：稳态时「好→坏」的流量 = 「坏→好」的流量，即 $p_1\\cdot a=p_0\\cdot b$（细致平衡），所以 $p_0:p_1=a:b$，归一化即得 $p_0=\\frac{a}{a+b}$、$p_1=\\frac{b}{a+b}$。"
     },
     {
      "t": "第 8 步：从 $\\Pi^n$ 验证稳态",
