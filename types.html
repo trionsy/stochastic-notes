@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>按题型刷题 · 速查公式 → 典型例题 → 全部题库 · 随机过程</title>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="quiz.css" />
+  <link rel="stylesheet" href="types.css" />
+</head>
+<body>
+  <div class="qz-shell">
+    <header class="qz-topbar">
+      <div class="qz-topbar-inner">
+        <a class="qz-brand" href="index.html" title="返回复习站首页">
+          <span class="brand-mark">∑</span>
+          <div class="brand-text">
+            <span class="brand-title">随机过程 · 按题型刷题</span>
+            <span class="brand-sub"><span data-types-total>178</span> 题分成 8 大题型 · 先看速查，再做典型例题，最后刷全部同类题</span>
+          </div>
+        </a>
+        <nav class="qz-top-actions">
+          <a href="quiz.html" class="qz-btn qz-btn-ghost" title="091226 往年真题库 50 题">📗 往年题库</a>
+          <a href="quiz2.html" class="qz-btn qz-btn-ghost" title="12 讲课件题库 128 题">🎓 课件题库</a>
+          <a href="index.html" class="qz-btn qz-btn-ghost" title="返回复习站">← 复习站</a>
+          <button id="tyThemeBtn" class="qz-icon-btn" title="切换深浅色主题">🌙</button>
+        </nav>
+      </div>
+    </header>
+
+    <section class="qz-hero">
+      <div class="qz-hero-inner ty-hero-inner">
+        <div class="qz-hero-title">
+          <h1>🧭 按题型刷题：先学套路，再刷同类题</h1>
+          <p>题目太多不知道从哪下手？这里把两套题库 <b>178 道题</b>按考点整理成 <b>8 个题型</b>。每个题型都是同一条路线：<b>① ⚡ 知识点公式速查</b>（小白看完能直接套）→ <b>② ⭐ 典型例题</b>（挑好的题先做，带完整分步详解）→ <b>③ 📚 全部同类题</b>（去题库里把这一类的题一次刷完）。</p>
+        </div>
+        <div class="ty-route-card">
+          <div class="ty-route-step"><span class="ty-route-num">1</span><div><b>看速查</b><span>公式 + 题眼 + 易错</span></div></div>
+          <div class="ty-route-arrow">→</div>
+          <div class="ty-route-step"><span class="ty-route-num">2</span><div><b>做典型</b><span>每型 3–5 道精选题</span></div></div>
+          <div class="ty-route-arrow">→</div>
+          <div class="ty-route-step"><span class="ty-route-num">3</span><div><b>刷同类</b><span>全部题按题型筛选</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="qz-controls ty-nav-controls">
+      <div class="qz-controls-inner">
+        <div class="qz-control-row">
+          <div class="qz-chip-group" id="tyNav"></div>
+        </div>
+        <div class="qz-result-bar">
+          <span id="tyCount">加载中…</span>
+          <span class="ty-nav-hint">切换题型不会跳页，点击上方按钮即可</span>
+        </div>
+      </div>
+    </section>
+
+    <main class="ty-main"><div id="tyContent"></div></main>
+
+    <footer class="qz-footer">
+      <span>题型划分与速查内容基于 091226 最全习题解答（50 题）与 12 讲课件题库（128 题）</span>
+      <a href="index.html">← 返回复习站</a>
+    </footer>
+  </div>
+
+  <script>window.STANDALONE_MODE = true;</script>
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="data/exam_bank_data.js"></script>
+  <script src="data/slide_bank_data.js"></script>
+  <script src="data/types_data.js"></script>
+  <script src="types.js"></script>
+</body>
+</html>

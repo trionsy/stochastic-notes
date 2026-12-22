@@ -1,0 +1,144 @@
+/* ===== 按题型刷题页（types.html）专用样式，复用 quiz.css 的卡片/面板类 ===== */
+
+/* Hero 区的三步路线卡 */
+.ty-hero-inner { align-items: center; }
+.ty-route-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 14px 12px; box-shadow: var(--shadow-sm);
+}
+.ty-route-step { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ty-route-num {
+  width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--accent); color: #fff;
+  display: grid; place-items: center; font-size: 12px; font-weight: 700;
+}
+.ty-route-step b { display: block; font-size: 12.5px; }
+.ty-route-step span { display: block; font-size: 10.5px; color: var(--ink-muted); white-space: nowrap; }
+.ty-route-arrow { color: var(--ink-muted); font-size: 13px; flex: none; }
+
+.ty-nav-controls { position: sticky; top: 55px; z-index: 40; }
+.ty-nav-hint { font-size: 11px; color: var(--ink-muted); }
+
+.ty-main { max-width: 1180px; margin: 0 auto; padding: 18px 18px 70px; }
+
+/* ---------- 总览 ---------- */
+.ty-overview-intro {
+  background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: var(--radius-md);
+  padding: 12px 16px; font-size: 13.5px; line-height: 1.8; margin-bottom: 16px;
+}
+.ty-overview { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.ty-type-card {
+  text-align: left; cursor: pointer; font: inherit; color: inherit;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 16px 16px 14px; box-shadow: var(--shadow-sm);
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.ty-type-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); border-color: var(--accent); }
+.ty-type-card-top { display: flex; align-items: center; gap: 8px; }
+.ty-type-icon { font-size: 22px; line-height: 1; }
+.ty-type-name { font-size: 15.5px; font-weight: 700; flex: 1; }
+.ty-type-id { font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: 6px; padding: 1px 6px; }
+.ty-type-lec { font-size: 11.5px; color: var(--ink-muted); }
+.ty-type-tag { font-size: 13px; line-height: 1.65; color: var(--ink-secondary); }
+.ty-type-counts { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--ink-secondary); margin-top: 4px; }
+.ty-type-counts b { color: var(--ink); }
+.ty-type-go { margin-top: 6px; font-size: 12.5px; font-weight: 700; color: var(--accent); }
+
+/* ---------- 题型详情头 ---------- */
+.ty-head {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 18px 20px 14px; box-shadow: var(--shadow-sm);
+}
+.ty-head-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ty-head-icon { font-size: 30px; line-height: 1; }
+.ty-head-row h2 { margin: 0; font-size: 21px; }
+.ty-tagline { margin: 10px 0 8px; font-size: 14px; line-height: 1.7; color: var(--ink-secondary); }
+.ty-stat-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ty-stat { font-size: 12px; background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 99px; padding: 3px 10px; color: var(--ink-secondary); }
+.ty-stat b { color: var(--ink); }
+
+/* ---------- 章节小标题 ---------- */
+.ty-sec { margin-top: 28px; }
+.ty-sec-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.ty-sec-num {
+  width: 26px; height: 26px; flex: none; border-radius: 50%; background: var(--accent); color: #fff;
+  display: grid; place-items: center; font-size: 13px; font-weight: 700;
+}
+.ty-sec-head h3 { margin: 0; font-size: 17px; }
+.ty-sec-note { font-size: 12px; color: var(--ink-muted); }
+.ty-sub { font-size: 12.5px; font-weight: 700; color: var(--ink-secondary); margin: 16px 0 8px; letter-spacing: .2px; }
+
+/* ---------- 公式速查 ---------- */
+.ty-formula-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+.ty-formula {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+  padding: 12px 14px 11px; box-shadow: var(--shadow-sm);
+  display: flex; flex-direction: column; gap: 7px; min-width: 0;
+}
+.ty-formula-head { display: flex; align-items: center; gap: 7px; }
+.ty-formula-idx {
+  width: 20px; height: 20px; flex: none; border-radius: 6px; background: var(--accent-soft); color: var(--accent);
+  display: grid; place-items: center; font-size: 11px; font-weight: 700;
+}
+.ty-formula-name { font-size: 13.5px; font-weight: 700; }
+.ty-formula-tex {
+  overflow-x: auto; overflow-y: hidden; padding: 6px 2px; background: var(--surface-subtle);
+  border-radius: 8px; font-size: 14px; min-height: 38px; display: flex; align-items: center;
+}
+.ty-formula-tex .katex-display { margin: 0; }
+.ty-formula-use, .ty-formula-pit { font-size: 12.5px; line-height: 1.65; color: var(--ink-secondary); }
+.ty-formula-pit { color: var(--amber); }
+.ty-mini-tag {
+  display: inline-block; font-size: 10.5px; font-weight: 700; border-radius: 5px; padding: 1px 6px; margin-right: 6px;
+  background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); vertical-align: 1px;
+}
+.ty-mini-tag.tag-pit { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+
+/* ---------- 必记概念 / 套路 / 易错 ---------- */
+.ty-points { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 10px; }
+.ty-point { background: var(--surface-subtle); border-radius: var(--radius-md); padding: 10px 13px; font-size: 13px; line-height: 1.7; }
+.ty-point b { display: block; font-size: 13.5px; margin-bottom: 2px; }
+.ty-routine {
+  background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: var(--radius-md);
+  padding: 13px 16px; font-size: 13.5px; line-height: 2;
+}
+.ty-pitfalls { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.8; }
+.ty-pitfalls li { margin: 3px 0; }
+
+/* ---------- 典型例题 ---------- */
+.ty-examples { display: flex; flex-direction: column; gap: 14px; }
+.ty-example .ty-why {
+  font-size: 12.5px; color: var(--accent); background: var(--accent-soft); border: 1px dashed var(--accent-border);
+  border-radius: 8px; padding: 5px 10px; margin: 8px 0 2px; line-height: 1.6;
+}
+.qz-badge.src.src-exam { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); font-weight: 600; }
+.qz-badge.src.src-slide { background: var(--emerald-soft); border-color: var(--border); color: var(--emerald); font-weight: 600; }
+.qz-badge.type { background: var(--surface-subtle); border-color: var(--border-strong); color: var(--ink-secondary); }
+
+/* ---------- 全部同类题 ---------- */
+.ty-all-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+  padding: 14px 16px; box-shadow: var(--shadow-sm);
+}
+.ty-all-desc { font-size: 13px; line-height: 1.7; color: var(--ink-secondary); }
+.ty-all-links { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+.ty-id-list { margin-top: 10px; font-size: 12px; line-height: 2; }
+.ty-id-label { color: var(--ink-muted); margin-right: 4px; }
+.ty-id-chip {
+  display: inline-block; margin: 0 4px 4px 0; padding: 1px 7px; border-radius: 6px;
+  background: var(--surface-subtle); border: 1px solid var(--border); color: var(--ink-secondary); font-size: 11.5px;
+}
+
+.ty-next { display: flex; justify-content: space-between; gap: 10px; margin-top: 30px; flex-wrap: wrap; }
+
+/* ---------- 响应式（平板/窄窗口） ---------- */
+@media (max-width: 860px) {
+  .qz-hero-inner.ty-hero-inner { grid-template-columns: 1fr; }
+  .ty-formula-grid, .ty-points, .ty-overview { grid-template-columns: 1fr; }
+  .ty-route-card { flex-direction: column; align-items: stretch; gap: 8px; }
+  .ty-route-arrow { display: none; }
+  .ty-nav-controls { position: static; }
+  .ty-head { padding: 14px 14px 12px; }
+  .ty-head-row h2 { font-size: 18px; }
+}

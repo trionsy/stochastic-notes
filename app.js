@@ -1139,7 +1139,7 @@
     if (slidesTitle) slidesTitle.textContent = `🖼️ 原始雨课堂课件图库（共 ${DATA.course.totalSlides} 页）`;
 
     document.querySelectorAll('.mode-tab').forEach((tab) => {
-      tab.addEventListener('click', () => switchView(tab.dataset.view));
+      tab.addEventListener('click', () => { if (tab.dataset.view) switchView(tab.dataset.view); });
     });
 
     document.getElementById('brandHome').addEventListener('click', () => switchView('notes'));

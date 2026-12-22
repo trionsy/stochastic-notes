@@ -13,9 +13,15 @@
   const ORIGINAL_LABEL = CFG.originalLabel || '原题 PDF 解答对照（原表述与公式）';
   const THEME_KEY = 'stochastic_notes_theme';
 
+  // 题型（来自 data/types_data.js；没有该文件时退化为不显示题型筛选）
+  const TYPES = (window.TYPES_DATA && window.TYPES_DATA.types) || [];
+  const TYPE_BY_ID = {};
+  TYPES.forEach(t => { TYPE_BY_ID[t.id] = t; });
+  const typeName = (tid) => (TYPE_BY_ID[tid] ? TYPE_BY_ID[tid].name : (tid || ''));
+
   // ---------- state ----------
   let progress = loadProgress();
-  let filters = { status: 'all', chapter: 'all', lesson: 'all', search: '' };
+  let filters = { status: 'all', type: 'all', chapter: 'all', lesson: 'all', search: '' };
   let openPanels = {}; // qid -> { hint, ppt, solution, original }
 
   function loadProgress() {
@@ -81,6 +87,16 @@
     const chapters = [...new Set(QUESTIONS.map(q => q.chapter))];
     const lessons = [...new Set(QUESTIONS.map(q => q.lesson))].sort((a, b) => a - b);
 
+    const tWrap = document.getElementById('qzTypeChips');
+    if (tWrap) {
+      const used = TYPES.filter(t => QUESTIONS.some(q => q.type === t.id));
+      tWrap.innerHTML = `<button class="qz-chip active" data-type="all">全部题型 (${QUESTIONS.length})</button>` +
+        used.map(t => {
+          const n = QUESTIONS.filter(q => q.type === t.id).length;
+          return `<button class="qz-chip" data-type="${escapeHtml(t.id)}">${t.icon ? t.icon + ' ' : ''}${escapeHtml(t.name)} (${n})</button>`;
+        }).join('');
+    }
+
     const chWrap = document.getElementById('qzChapterChips');
     chWrap.innerHTML = '<button class="qz-chip active" data-chapter="all">全部章节</button>' +
       chapters.map(c => `<button class="qz-chip" data-chapter="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join('');
@@ -96,6 +112,7 @@
 
   // ---------- filtering ----------
   function matches(q) {
+    if (filters.type !== 'all' && q.type !== filters.type) return false;
     if (filters.chapter !== 'all' && q.chapter !== filters.chapter) return false;
     if (filters.lesson !== 'all' && String(q.lesson) !== String(filters.lesson)) return false;
     const m = getMark(q.id);
@@ -103,7 +120,7 @@
     if (filters.status === 'review' && !m.review) return false;
     if (filters.status === 'fav' && !m.fav) return false;
     if (filters.search) {
-      const hay = [q.id, q.topic, q.chapter, q.stem, q.answer, q.knowledge, ...(q.tags || [])].join(' ').toLowerCase();
+      const hay = [q.id, q.topic, q.chapter, q.type || '', typeName(q.type), q.stem, q.answer, q.knowledge, ...(q.tags || [])].join(' ').toLowerCase();
       if (!hay.includes(filters.search.toLowerCase())) return false;
     }
     return true;
@@ -142,6 +159,7 @@
         <div class="qz-card-head-top">
           <span class="qz-qid">${escapeHtml(q.id)}</span>
           <span class="qz-badge topic">${renderMath(q.topic)}</span>
+          ${q.type ? `<span class="qz-badge type">${escapeHtml(((TYPE_BY_ID[q.type] || {}).icon || '') + ' ' + typeName(q.type))}</span>` : ''}
           <span class="qz-badge lesson">${lessonLabel}</span>
           <span class="qz-badge">${escapeHtml(q.chapter)}</span>
           <span class="qz-head-actions">
@@ -268,7 +286,9 @@
 
   // ---------- events ----------
   function bindChipGroup(id, key) {
-    document.getElementById(id).addEventListener('click', e => {
+    const wrap = document.getElementById(id);
+    if (!wrap) return;
+    wrap.addEventListener('click', e => {
       const btn = e.target.closest('.qz-chip');
       if (!btn) return;
       const parent = document.getElementById(id);
@@ -286,8 +306,18 @@
     document.querySelectorAll('[data-bank-total]').forEach(el => { el.textContent = String(QUESTIONS.length); });
     buildChips();
     bindChipGroup('qzStatusChips', 'status');
+    bindChipGroup('qzTypeChips', 'type');
     bindChipGroup('qzChapterChips', 'chapter');
     bindChipGroup('qzLessonChips', 'lesson');
+
+    // 支持从「按题型刷题」页带 ?type=T3 进来，自动筛该题型
+    try {
+      const tp = new URLSearchParams(location.search).get('type');
+      if (tp && TYPE_BY_ID[tp]) {
+        filters.type = tp;
+        document.querySelectorAll('#qzTypeChips .qz-chip').forEach(c => { c.classList.toggle('active', c.dataset.type === tp); });
+      }
+    } catch { /* ignore */ }
 
     let searchTimer;
     const search = document.getElementById('qzSearch');
@@ -312,9 +342,9 @@
         if (btn && panel && !panel.classList.contains('open')) btn.click();
       } else {
         // reset filters so the card shows, then scroll
-        filters = { status: 'all', chapter: 'all', lesson: 'all', search: '' };
+        filters = { status: 'all', type: 'all', chapter: 'all', lesson: 'all', search: '' };
         search.value = '';
-        document.querySelectorAll('.qz-chip').forEach(c => c.classList.toggle('active', c.dataset.status === 'all' || c.dataset.chapter === 'all' || c.dataset.lesson === 'all'));
+        document.querySelectorAll('.qz-chip').forEach(c => c.classList.toggle('active', c.dataset.status === 'all' || c.dataset.type === 'all' || c.dataset.chapter === 'all' || c.dataset.lesson === 'all'));
         render();
         const el2 = document.getElementById('card-' + q.id);
         if (el2) el2.scrollIntoView({ behavior: 'smooth', block: 'center' });
