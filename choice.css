@@ -1,0 +1,103 @@
+/* ===== 选择题专项页（choice.html）样式，复用 quiz.css / types.css 的卡片与面板 ===== */
+
+/* 顶部收起后的细栏文字 */
+html.tynav-collapsed .ty-nav-controls #chCount { font-size: 12.5px; color: var(--ink-secondary); font-weight: 600; }
+html.tynav-collapsed .ty-nav-controls #chCount::before { content: '🧠 '; }
+
+.ch-overview {
+  background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: var(--radius-md);
+  padding: 12px 16px; font-size: 13.5px; line-height: 1.8; margin-bottom: 6px;
+}
+
+/* ---------- 题型小结 ---------- */
+.ch-crib {
+  background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: var(--radius-md); padding: 14px 16px 12px; margin: 10px 0 14px; box-shadow: var(--shadow-sm);
+}
+.ch-crib-title { font-size: 13.5px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+.ch-crib-points { margin: 0 0 10px; padding-left: 20px; font-size: 13px; line-height: 1.85; }
+.ch-crib-points li { margin: 3px 0; }
+.ch-crib-formulas { margin: 4px 0 10px; }
+.ch-crib-formulas .ty-formula { padding: 9px 12px 8px; }
+.ch-crib-memory {
+  background: var(--accent-soft); border: 1px dashed var(--accent-border); border-radius: 8px;
+  padding: 8px 12px; font-size: 13px; line-height: 1.8; margin: 8px 0;
+}
+.ch-crib-pits { margin: 6px 0 0; padding-left: 20px; font-size: 12.5px; line-height: 1.8; color: var(--amber); }
+
+/* ---------- 题目卡片 ---------- */
+.ch-q .qz-card-stem { font-size: 15px; line-height: 2; }
+.ch-badge-qtype {
+  font-size: 11px; font-weight: 700; border-radius: 6px; padding: 1px 7px; border: 1px solid;
+}
+.ch-badge-qtype.single { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+.ch-badge-qtype.multi { background: var(--emerald-soft); border-color: var(--border); color: var(--emerald); }
+.ch-badge-wrong {
+  font-size: 11px; font-weight: 700; border-radius: 6px; padding: 1px 7px;
+  background: var(--amber-soft); border: 1px solid var(--amber-border); color: var(--amber);
+}
+
+.ch-opts { display: flex; flex-direction: column; gap: 8px; padding: 0 18px 4px; }
+.ch-opt {
+  display: flex; align-items: flex-start; gap: 10px; text-align: left; cursor: pointer;
+  background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 10px;
+  padding: 9px 12px; font: inherit; color: inherit; font-size: 14px; line-height: 1.9;
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.ch-opt:hover { border-color: var(--accent); }
+.ch-opt-k {
+  flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--surface); border: 1px solid var(--border-strong); font-size: 12.5px; font-weight: 700;
+  color: var(--ink-secondary); margin-top: 2px;
+}
+.ch-opt-t { min-width: 0; }
+.ch-opt.selected { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent-soft); }
+.ch-opt.selected .ch-opt-k { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ch-opt.is-right { border-color: var(--emerald); background: var(--emerald-soft); }
+.ch-opt.is-right .ch-opt-k { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+.ch-opt.is-wrong { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 9%, var(--surface)); }
+.ch-opt.is-wrong .ch-opt-k { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+.ch-actions { padding-top: 4px; }
+.ch-result { margin: 0 18px 12px; padding: 10px 14px; border-radius: 10px; font-size: 13.5px; line-height: 1.8; }
+.ch-result.good { background: var(--emerald-soft); border: 1px solid var(--emerald); color: var(--ink); }
+.ch-result.bad { background: var(--amber-soft); border: 1px solid var(--amber-border); color: var(--ink); }
+.ch-result.neutral { background: var(--surface-subtle); border: 1px dashed var(--border-strong); color: var(--ink-secondary); }
+
+/* 解析面板 */
+.ch-answer-line { font-size: 14px; font-weight: 700; margin-bottom: 10px; color: var(--emerald); }
+.ch-ans-chip {
+  display: inline-block; min-width: 24px; text-align: center; padding: 1px 8px; margin: 0 2px;
+  border-radius: 6px; background: var(--emerald-soft); border: 1px solid var(--emerald); font-weight: 700;
+}
+.ch-class-note { font-weight: 400; font-size: 12px; color: var(--ink-muted); margin-left: 6px; }
+.ch-notes { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.ch-note {
+  display: flex; align-items: flex-start; gap: 8px; font-size: 13.5px; line-height: 1.85;
+  padding: 7px 10px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border);
+}
+.ch-note.ok { border-color: color-mix(in srgb, var(--emerald) 45%, var(--border)); }
+.ch-note.no { border-color: color-mix(in srgb, var(--danger) 35%, var(--border)); }
+.ch-note-k {
+  flex: none; width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center;
+  font-size: 12px; font-weight: 700; background: var(--surface-subtle); border: 1px solid var(--border-strong);
+}
+.ch-note-flag { flex: none; font-size: 12px; font-weight: 700; width: 30px; }
+.ch-note.ok .ch-note-flag { color: var(--emerald); }
+.ch-note.no .ch-note-flag { color: var(--danger); }
+.ch-note-why { min-width: 0; }
+
+.ch-knowledge { font-size: 13.5px; line-height: 2; margin-bottom: 12px; }
+.ch-memory {
+  background: var(--accent-soft); border: 1px dashed var(--accent-border); border-radius: 8px;
+  padding: 9px 12px; font-size: 13.5px; line-height: 1.9; margin-bottom: 10px;
+}
+.ch-pit { font-size: 12.5px; line-height: 1.8; color: var(--amber); background: var(--amber-soft); border-radius: 8px; padding: 8px 12px; }
+
+.ch-q.sol-open .qz-panel.solution > .qz-panel-inner { padding-right: 14px; }
+
+@media (max-width: 860px) {
+  .ch-opts, .ch-result { padding-left: 13px; padding-right: 13px; }
+  .ch-result { margin-left: 13px; margin-right: 13px; }
+  .ch-crib-formulas { grid-template-columns: 1fr; }
+}

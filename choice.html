@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>选择题专项 · 按题型刷 PPT 随堂选择题 · 随机过程</title>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="quiz.css" />
+  <link rel="stylesheet" href="types.css" />
+  <link rel="stylesheet" href="choice.css" />
+</head>
+<body>
+  <div class="qz-shell">
+    <header class="qz-topbar">
+      <div class="qz-topbar-inner">
+        <a class="qz-brand" href="index.html" title="返回复习站首页">
+          <span class="brand-mark">∑</span>
+          <div class="brand-text">
+            <span class="brand-title">随机过程 · 选择题专项</span>
+            <span class="brand-sub"><span data-choice-total>21</span> 道 PPT 随堂选择题 · 按题型讲解：这类考什么 → 自己选 → 逐项看懂</span>
+          </div>
+        </a>
+        <nav class="qz-top-actions">
+          <a href="types.html" class="qz-btn qz-btn-ghost" title="按题型刷大题：公式速查 + 典型例题">🧭 按题型刷题</a>
+          <a href="quiz.html" class="qz-btn qz-btn-ghost" title="091226 往年真题库 50 题">📗 往年题库</a>
+          <a href="quiz2.html" class="qz-btn qz-btn-ghost" title="12 讲课件题库 128 题">🎓 课件题库</a>
+          <a href="index.html" class="qz-btn qz-btn-ghost" title="返回复习站">← 复习站</a>
+          <button id="chThemeBtn" class="qz-icon-btn" title="切换深浅色主题">🌙</button>
+        </nav>
+      </div>
+    </header>
+
+    <section class="qz-hero">
+      <div class="qz-hero-inner ty-hero-inner">
+        <div class="qz-hero-title">
+          <h1>🧠 选择题专项：PPT 里的选择题全在这里</h1>
+          <p>老师在课堂上放的雨课堂选择题（单选 + 多选）全部收进来了，按 <b data-choice-typecount>6</b> 个题型分组。每类先讲<b>这类选择题怎么考、怎么记</b>，再一道一道刷：选项可以点，自己选完再对答案，<b>每个选项为什么对、为什么错</b>都写清楚，最后给「怎么记住」和易错点。</p>
+        </div>
+        <div class="ty-route-card">
+          <div class="ty-route-step"><span class="ty-route-num">1</span><div><b>先看这类怎么考</b><span>考点 + 必背公式 + 口诀</span></div></div>
+          <div class="ty-route-arrow">→</div>
+          <div class="ty-route-step"><span class="ty-route-num">2</span><div><b>自己选一遍</b><span>单选点一个，多选点多个</span></div></div>
+          <div class="ty-route-arrow">→</div>
+          <div class="ty-route-step"><span class="ty-route-num">3</span><div><b>对答案看逐项</b><span>每个选项都讲清为什么</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="qz-controls ty-nav-controls" id="chNavBar">
+      <div class="qz-controls-inner">
+        <div class="qz-control-row">
+          <div class="qz-chip-group" id="chTypeChips"></div>
+        </div>
+        <div class="qz-control-row">
+          <div class="qz-chip-group" id="chFilterChips">
+            <button class="qz-chip active" data-qtype="all">全部题型</button>
+            <button class="qz-chip" data-qtype="单选">单选</button>
+            <button class="qz-chip" data-qtype="多选">多选</button>
+            <button class="qz-chip" data-qtype="wrong">★ 只看课堂错题</button>
+            <button class="qz-chip" id="chExpandAll" data-act="expand">展开全部讲解</button>
+            <button class="qz-chip" id="chCollapseAll" data-act="collapse">收起全部</button>
+          </div>
+        </div>
+        <div class="qz-result-bar">
+          <span id="chCount">加载中…</span>
+          <span class="ty-nav-right">
+            <span class="ty-nav-hint">点选项做题，再点「对答案」看逐项讲解</span>
+            <button class="ty-nav-toggle" id="chNavToggle" type="button" aria-expanded="true" title="收起顶部导航和筛选栏，把屏幕留给题目">▲ 收起顶部栏</button>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <main class="ty-main"><div id="chContent"></div></main>
+
+    <footer class="qz-footer">
+      <span>题目来源：12 讲 PPT 中的雨课堂随堂选择题（第 2、3、6、8、10、12 讲共 21 道）· 答案以课堂记录与 PPT 答案页为准</span>
+      <a href="index.html">← 返回复习站</a>
+    </footer>
+  </div>
+
+  <script>window.STANDALONE_MODE = true;</script>
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="data/choice_bank_data.js"></script>
+  <script src="choice.js"></script>
+</body>
+</html>
