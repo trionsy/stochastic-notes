@@ -22,6 +22,20 @@
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
+  // 题目的来源页：A 线往年题 = PDF 原页；B 线/选择题 = 课件原页
+  function sourceInfo(id) {
+    if (window.QIMG && window.QIMG.pdfQuestions && window.QIMG.pdfQuestions[id]) {
+      return { pdf: true, text: '📄 看原题 PDF 页' };
+    }
+    if (window.QIMG && window.QIMG.questions && window.QIMG.questions[id]) {
+      return { pdf: false, text: '📷 看课件原题页' };
+    }
+    return null;
+  }
+  function sourceBadge(id) {
+    const s = window.QIMG && window.QIMG.sources && window.QIMG.sources[id];
+    return s ? `<span class="qz-badge qz-src">${escapeHtml(s)}</span>` : '';
+  }
   function renderMath(text) {
     if (text == null) return '';
     const src = String(text);
@@ -175,11 +189,13 @@
             <span class="qz-badge topic">${renderMath(q.topic)}</span>
             <span class="qz-badge src ${tp.bank === 'exam' ? 'src-exam' : 'src-slide'}">${srcLabel}</span>
             ${lessonLabel ? `<span class="qz-badge lesson">${escapeHtml(lessonLabel)}</span>` : ''}
+            ${sourceBadge(q.id)}
           </div>
           <div class="ty-why">✦ 为什么先做它：${renderMath(tp.why || '')}</div>
           <div class="qz-card-stem">${renderMath(q.stem)}</div>
         </div>
         <div class="qz-steps-nav">
+          ${sourceInfo(q.id) ? `<button class="qz-toggle ty-ppt-btn" type="button">${sourceInfo(q.id).text}</button>` : ''}
           <button class="qz-toggle" data-panel="hint">💡 看思路提示</button>
           <button class="qz-toggle" data-panel="solution">📝 展开完整分步解答</button>
         </div>
@@ -282,6 +298,16 @@
 
     el.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => select(b.dataset.goto, true)));
     el.querySelectorAll('.ty-example').forEach(card => {
+      // bind PPT viewer button
+      const pptBtn = card.querySelector('.ty-ppt-btn');
+      if (pptBtn) {
+        const qid = card.querySelector('.qz-qid');
+        if (qid) {
+          pptBtn.addEventListener('click', () => {
+            if (window.PPTViewer) window.PPTViewer.open(qid.textContent.trim());
+          });
+        }
+      }
       const solBtn = card.querySelector('.qz-toggle[data-panel="solution"]');
       const solPanel = card.querySelector('.qz-panel[data-panel="solution"]');
       const setSol = (open, scroll) => {

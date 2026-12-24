@@ -40,6 +40,20 @@
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
+  // 题目的来源页：A 线往年题 = PDF 原页；B 线/选择题 = 课件原页
+  function sourceInfo(id) {
+    if (window.QIMG && window.QIMG.pdfQuestions && window.QIMG.pdfQuestions[id]) {
+      return { pdf: true, text: `📄 看原题 PDF 页` };
+    }
+    if (window.QIMG && window.QIMG.questions && window.QIMG.questions[id]) {
+      return { pdf: false, text: `📷 看课件原题页` };
+    }
+    return null;
+  }
+  function sourceBadge(id) {
+    const s = window.QIMG && window.QIMG.sources && window.QIMG.sources[id];
+    return s ? `<span class="qz-badge qz-src" title="这道题在原始材料里的位置">${escapeHtml(s)}</span>` : '';
+  }
   // Render text with $...$ and $$...$ math via KaTeX.
   // Process plain text and math segments SEPARATELY so markdown \n-><br> and
   // escaping never touch KaTeX's generated SVG path data (which contains newlines).
@@ -232,6 +246,7 @@
           <span class="qz-badge topic">${renderMath(q.topic)}</span>
           ${q.type ? `<span class="qz-badge type">${escapeHtml(((TYPE_BY_ID[q.type] || {}).icon || '') + ' ' + typeName(q.type))}</span>` : ''}
           <span class="qz-badge lesson">${lessonLabel}</span>
+          ${sourceBadge(q.id)}
           <span class="qz-badge">${escapeHtml(q.chapter)}</span>
           <span class="qz-head-actions">
             <a class="qz-goto" href="${jumpUrl}" target="_blank" rel="noopener" title="跳到复习站对应讲次/PPT">🖼️ 跳转对应 PPT</a>
@@ -241,6 +256,7 @@
         <div class="qz-card-stem">${renderMath(q.stem)}</div>
       </div>
       <div class="qz-steps-nav">
+        ${sourceInfo(q.id) ? `<button class="qz-toggle qz-ppt-btn" type="button">${sourceInfo(q.id).text}</button>` : ''}
         <button class="qz-toggle ${op.hint ? 'open' : ''}" data-panel="hint">💡 看思路提示</button>
         <button class="qz-toggle ${op.ppt ? 'open' : ''}" data-panel="ppt">🖼️ 看关联 PPT / 公式</button>
         <button class="qz-toggle ${op.solution ? 'open' : ''}" data-panel="solution">${op.solution ? '📥 收起完整分步解答' : '📝 展开完整分步解答'}</button>
@@ -287,6 +303,14 @@
         <button class="qz-mark ${m.fav ? 'on' : ''}" data-mark="fav">★ 收藏</button>
       </div>`;
     card.innerHTML = html;
+
+    // bind PPT viewer button
+    const pptBtn = card.querySelector('.qz-ppt-btn');
+    if (pptBtn) {
+      pptBtn.addEventListener('click', () => {
+        if (window.PPTViewer) window.PPTViewer.open(q.id);
+      });
+    }
 
     // bind panel toggles
     card.querySelectorAll('.qz-toggle').forEach(btn => {

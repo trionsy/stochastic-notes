@@ -101,6 +101,9 @@
   const judged = {};             // qid -> true（已对过答案）
   const openPanel = {};          // qid -> true（解析展开）
 
+  // ---------- PPT 原图灯箱（已抽到 pptviewer.js，挂 window.PPTViewer） ----------
+  // choice.js 不再自己实现灯箱，统一调用 PPTViewer.open(q.id)
+
   // ---------- 顶部题型 chips（跳转到对应题型） ----------
   function buildTypeChips() {
     const nav = document.getElementById('chTypeChips');
@@ -171,6 +174,13 @@
         <span class="ch-note-flag">${n.ok ? '✓ 对' : '✗ 错'}</span>
         <span class="ch-note-why">${renderMath(n.why)}</span>
       </li>`).join('');
+    const pageText = String(q.page || '').replace(/^P/, '');
+    const lessonBadge = q.img
+      ? `<span class="qz-badge lesson ch-ppt-trigger" title="点我看这道题的 PPT 原图">第${escapeHtml(q.lesson)}讲 · PPT P${escapeHtml(pageText)}</span>`
+      : `<span class="qz-badge lesson">第${escapeHtml(q.lesson)}讲 · PPT P${escapeHtml(pageText)}</span>`;
+    const pptBtn = q.img
+      ? `<button class="qz-toggle ch-ppt" type="button">📷 看课件原题页</button>`
+      : '';
     return `
       <article class="qz-card ch-q" id="q-${escapeHtml(q.id)}" data-id="${escapeHtml(q.id)}" data-type="${escapeHtml(q.type)}" data-qtype="${escapeHtml(q.qtype)}">
         <div class="qz-card-head">
@@ -178,13 +188,14 @@
             <span class="qz-qid">${escapeHtml(q.id)}</span>
             <span class="qz-badge type">${escapeHtml((type.icon || '') + ' ' + (type.name || q.type))}</span>
             <span class="ch-badge-qtype ${q.qtype === '多选' ? 'multi' : 'single'}">${escapeHtml(q.qtype)}</span>
-            <span class="qz-badge lesson">第${escapeHtml(q.lesson)}讲 · PPT P${escapeHtml(String(q.page || '').replace(/^P/, ''))}</span>
+            ${lessonBadge}
             ${q.wrongInClass ? '<span class="ch-badge-wrong">★ 课堂错题</span>' : ''}
           </div>
           <div class="qz-card-stem">${renderMath(q.stem)}</div>
         </div>
         <div class="ch-opts">${opts}</div>
         <div class="qz-steps-nav ch-actions">
+          ${pptBtn}
           <button class="qz-toggle ch-judge" type="button">✓ 对答案</button>
           <button class="qz-toggle ch-show" type="button" data-panel="solution">📖 看逐项讲解</button>
           <button class="qz-toggle ch-reset" type="button">↺ 重选</button>
@@ -262,8 +273,15 @@
       const showBtn = card.querySelector('.ch-show');
       const judgeBtn = card.querySelector('.ch-judge');
       const resetBtn = card.querySelector('.ch-reset');
+      const pptBtn = card.querySelector('.ch-ppt');
+      const pptTrigger = card.querySelector('.ch-ppt-trigger');
       const result = card.querySelector('.ch-result');
       const ansSet = new Set(q.answer || []);
+
+      // PPT 原图按钮（卡片操作栏 + 讲次徽章）
+      const openPpt = () => { if (window.PPTViewer) window.PPTViewer.open(q.id); };
+      if (pptBtn) pptBtn.addEventListener('click', openPpt);
+      if (pptTrigger) pptTrigger.addEventListener('click', openPpt);
 
       card.querySelectorAll('.ch-opt').forEach(btn => {
         btn.addEventListener('click', () => {

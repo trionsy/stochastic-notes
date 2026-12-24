@@ -96,6 +96,18 @@ html.tynav-collapsed .ty-nav-controls #chCount::before { content: '🧠 '; }
 
 .ch-q.sol-open .qz-panel.solution > .qz-panel-inner { padding-right: 14px; }
 
+/* ---------- PPT 原图按钮 + 可点击的讲次徽章 ---------- */
+.ch-ppt {
+  background: var(--surface); color: var(--ink); border: 1px solid var(--border-strong);
+  border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: border-color .15s, background .15s, color .15s;
+}
+.ch-ppt:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.ch-ppt-trigger { cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.ch-ppt-trigger:hover {
+  border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
 @media (max-width: 860px) {
   .ch-opts, .ch-result { padding-left: 13px; padding-right: 13px; }
   .ch-result { margin-left: 13px; margin-right: 13px; }

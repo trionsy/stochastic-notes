@@ -112,6 +112,7 @@ html.qzctrl-collapsed .qz-controls #qzResultCount { font-size: 12.5px; color: va
 .qz-qid { font-family: var(--font-mono); font-weight: 700; font-size: 14px; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: 7px; padding: 2px 9px; }
 .qz-badge { font-size: 11px; border-radius: 6px; padding: 3px 9px; background: var(--surface); border: 1px solid var(--border); color: var(--ink-secondary); }
 .qz-badge.lesson { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); font-weight: 600; }
+.qz-badge.qz-src { background: var(--surface-subtle, #f5f6f8); border-style: dashed; color: var(--ink-secondary); font-weight: 500; }
 .qz-badge.topic { font-weight: 600; color: var(--ink); }
 .qz-badge.type { background: var(--surface-subtle); border-color: var(--border-strong); color: var(--ink-secondary); font-weight: 600; }
 .qz-badge.src.src-exam { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); font-weight: 600; }
@@ -132,6 +133,12 @@ html.qzctrl-collapsed .qz-controls #qzResultCount { font-size: 12.5px; color: va
 }
 .qz-toggle:hover { border-color: var(--accent); color: var(--accent); }
 .qz-toggle.open { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+.qz-ppt-btn, .ty-ppt-btn {
+  background: var(--surface); color: var(--ink); border: 1px solid var(--border-strong);
+}
+.qz-ppt-btn:hover, .ty-ppt-btn:hover {
+  border-color: var(--accent); color: var(--accent); background: var(--accent-soft);
+}
 .qz-panel { display: none; padding: 0 18px 16px; }
 .qz-panel.open { display: block; animation: qzFade .2s ease; }
 @keyframes qzFade { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
@@ -239,3 +246,100 @@ html.qzctrl-collapsed .qz-controls #qzResultCount { font-size: 12.5px; color: va
   background: var(--border-strong); border-radius: 99px; border: 2px solid transparent; background-clip: content-box;
 }
 .qz-card.sol-open > .qz-panel.solution.open > .qz-panel-inner::-webkit-scrollbar-track { background: transparent; }
+
+/* ===== PPT 原图灯箱（共用，由 pptviewer.js 使用） ===== */
+.ch-viewer {
+  position: fixed; inset: 0; z-index: 200; display: none;
+  align-items: center; justify-content: center;
+}
+.ch-viewer.open { display: flex; }
+.ch-viewer-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(10, 14, 20, 0.78);
+  backdrop-filter: blur(2px);
+}
+.ch-viewer-dialog {
+  position: relative; z-index: 1;
+  width: min(94vw, 1400px); max-height: 92vh;
+  display: flex; flex-direction: column;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.4);
+  overflow: hidden;
+}
+.ch-viewer-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 16px; border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+.ch-viewer-title {
+  font-size: 13.5px; font-weight: 600; color: var(--ink);
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.ch-viewer-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.ch-viewer-open {
+  font-size: 12.5px; color: var(--accent); text-decoration: none;
+  padding: 5px 10px; border: 1px solid var(--accent-border); border-radius: 7px;
+  background: var(--accent-soft);
+}
+.ch-viewer-open:hover { background: var(--accent); color: #fff; }
+.ch-viewer-close {
+  font-size: 12.5px; padding: 5px 10px; border-radius: 7px; cursor: pointer;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--border-strong);
+}
+.ch-viewer-close:hover { border-color: var(--danger); color: var(--danger); }
+.ch-viewer-body {
+  position: relative; flex: 1; min-height: 0;
+  display: flex; align-items: center; justify-content: center;
+  padding: 12px; background: #0b0d12;
+}
+.ch-viewer-body img {
+  max-width: 94%; max-height: 84vh; object-fit: contain;
+  border-radius: 4px; box-shadow: 0 8px 30px rgba(0,0,0,.5);
+}
+.ch-viewer-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 48px; height: 48px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff; font-size: 28px; font-weight: 700; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .15s, border-color .15s;
+  z-index: 2;
+}
+.ch-viewer-nav:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.25); border-color: rgba(255, 255, 255, 0.4);
+}
+.ch-viewer-nav:disabled {
+  opacity: 0.3; cursor: not-allowed;
+}
+.ch-viewer-prev { left: 16px; }
+.ch-viewer-next { right: 16px; }
+.ch-viewer-status {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+  font-size: 12.5px; color: #cbd3df; background: rgba(0,0,0,.5);
+  padding: 4px 12px; border-radius: 20px;
+}
+.ch-viewer-status.err { color: #ffb4a6; }
+.ch-viewer-footer {
+  padding: 8px 16px; border-top: 1px solid var(--border);
+  background: var(--surface-subtle); text-align: center;
+}
+.ch-viewer-page {
+  font-size: 13px; font-weight: 600; color: var(--ink-secondary);
+}
+
+@media (max-width: 860px) {
+  .ch-viewer-bar { flex-wrap: wrap; }
+  .ch-viewer-title { flex: 1 1 100%; }
+  .ch-viewer-body img { max-height: 74vh; max-width: 100%; }
+  /* 窄屏：翻页键改成小号半透明圆钮贴在图片左右两侧，避免竖排压住图 */
+  .ch-viewer-nav {
+    width: 36px; height: 36px; font-size: 22px;
+    background: rgba(0, 0, 0, 0.45); border-color: rgba(255, 255, 255, 0.35);
+  }
+  .ch-viewer-nav:hover:not(:disabled) {
+    background: rgba(0, 0, 0, 0.65); border-color: rgba(255, 255, 255, 0.55);
+  }
+  .ch-viewer-prev { left: 6px; }
+  .ch-viewer-next { right: 6px; }
+}
