@@ -96,7 +96,8 @@
     if (viewerMode === 'pdf') {
       title.textContent = `原题 · 习题解答 PDF · 第 ${viewerCurrentIndex + 1} 页`;
     } else {
-      title.textContent = `第 ${viewerCurrentQ.lecture} 讲 · PPT ${entry.page}${isOriginal ? ' · 原题页' : ''}`;
+      const tag = viewerCurrentQ.verdict === 'DERIVED' ? ' · 对应方法页（非同题原页）' : (isOriginal ? ' · 原题页' : '');
+      title.textContent = `第 ${viewerCurrentQ.lecture} 讲 · PPT ${entry.page}${tag}`;
     }
     pageInfo.textContent = `第 ${viewerCurrentIndex + 1} / ${deck.length} 页`;
     openLink.href = src;
@@ -156,7 +157,7 @@
     const v = ensureViewer();
     viewerLastFocus = document.activeElement;
     viewerMode = 'ppt';
-    viewerCurrentQ = { lecture, page, idx };
+    viewerCurrentQ = { lecture, page, idx, verdict: qInfo.verdict || 'PASS' };
     viewerCurrentDeck = deck;
     viewerCurrentIndex = idx;
     updateViewerImage();
